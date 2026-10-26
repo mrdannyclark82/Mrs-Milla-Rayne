@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import threading
 import unittest
@@ -16,6 +17,9 @@ from mrs_public.view import PAGE, serve
 class CanvasViewTest(unittest.TestCase):
     def setUp(self):
         self.install = Path(tempfile.mkdtemp())
+        bases = self.install / "private_bases.txt"
+        bases.write_text("house-rayne\n", encoding="utf-8")
+        os.environ["MRS_PUBLIC_PRIVATE_BASES"] = str(bases)
         self.server = serve(self.install, 0)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
